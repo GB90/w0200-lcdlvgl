@@ -44,7 +44,7 @@ asc = b"".join(bits(c, wa) for c in chars)
 cj = b"".join(bits(c, wc) for c in cjk)
 ab, cb = len(asc) // len(chars), len(cj) // max(len(cjk), 1)
 codes = [ord(c) for c in chars + cjk]
-hdr = struct.pack("<4sHBBHHBB", b"SFNT", len(codes), size, len(chars), ab, cb, ascent, 0)
+hdr = struct.pack("<4sHBBHHBB2x", b"SFNT", len(codes), size, len(chars), ab, cb, ascent, 0)
 blob = hdr + struct.pack("<%dH" % len(codes), *codes) + asc + cj
 open(out, "wb").write(blob)
 print("%s: %d 字 (%d 汉字/符号), %d 字节, 字号 %d, ascent %d" % (out, len(codes), len(cjk), len(blob), size, ascent))

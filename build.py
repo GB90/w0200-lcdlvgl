@@ -7,7 +7,7 @@ OUT = os.path.join(H, "out"); os.makedirs(OUT, exist_ok=True)
 L = os.path.join(H, "lvgl", "src")
 srcs = []
 for d in ("core", "draw", "draw/sw", "hal", "misc", "widgets", "extra", "extra/themes/default",
-          "extra/layouts/flex", "extra/layouts/grid", "extra/widgets/chart", "extra/widgets/spinner"):
+          "extra/layouts/flex", "extra/layouts/grid", "extra/widgets/chart", "extra/widgets/spinner", "extra/widgets/meter", "extra/widgets/led", "extra/widgets/list"):
     srcs += glob.glob(os.path.join(L, d, "*.c"))
 srcs += [os.path.join(L, "font", f) for f in ("lv_font.c", "lv_font_fmt_txt.c", "lv_font_montserrat_14.c",
                                                "lv_font_unscii_8.c")]

@@ -21,6 +21,8 @@ for k in ("CALENDAR", "CHART", "COLORWHEEL", "IMGBTN", "KEYBOARD", "LED", "LIST"
     OVR["LV_USE_" + k] = "0"
 OVR["LV_USE_SPINNER"] = "1"
 OVR["LV_USE_CHART"] = "1"
+for k in ("METER", "LED", "LIST"):
+    OVR["LV_USE_" + k] = "1"
 for k, v in OVR.items():
     t, n = re.subn(r"(#define\s+%s\s+).*" % k, lambda m: m.group(1) + v, t, count=1)
     if n == 0:
