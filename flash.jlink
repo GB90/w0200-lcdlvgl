@@ -1,0 +1,5 @@
+r
+loadfile out\lvgl.hex
+r
+g
+exit

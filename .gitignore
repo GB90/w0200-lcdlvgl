@@ -1,3 +1,7 @@
 out/
 __pycache__/
 *.pyc
+lvgl/
+font16.bin
+font24.bin
+src/lv_conf.h

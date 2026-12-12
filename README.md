@@ -9,3 +9,21 @@
 4. 测量刷新速度、Flash/RAM 占用
 
 硬件层 (时钟、LCD、SPI Flash) 先从 ../LcdScreen/firmware 的 hw.c/hw.h 复制, 之后各自演进。
+
+## 构建与运行
+
+```
+git clone --depth 1 --branch release/v8.3 https://github.com/lvgl/lvgl.git lvgl
+python tools/gen_conf.py                       # 生成 src/lv_conf.h
+python tools/gen_font.py <ttf> 16 font16.bin   # 字库映像
+python tools/gen_font.py <ttf> 24 font24.bin --l1
+python build.py && flash.bat
+python tools/loadfont.py 0xF00000 font16.bin   # 经 J-Link 写入 SPI Flash (固件里的信箱)
+python tools/loadfont.py 0xF80000 font24.bin --go
+```
+
+SPI Flash 布局: 0xF00000 16 号字库, 0xF80000 24 号字库 (与 LcdScreen 的资源区 0xC00000~ 重叠区之外, 其资源不超过 0xF00000 时共存)。
+
+## 验证结果 (AT32F403A 120 MHz, LVGL 8.3, 20 行局部缓冲)
+
+见 docs/verify.md
